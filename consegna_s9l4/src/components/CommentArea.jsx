@@ -1,17 +1,15 @@
-import { Component } from 'react'
+import { useState, useEffect } from 'react'
 import { Row, Alert } from 'react-bootstrap'
 import CommentList from './CommentList'
 import AddComment from './AddComment'
 
-class CommentArea extends Component {
-  state = {
-    comments: [],
-    loading: true,
-  }
+const CommentArea = function ({ bookId }) {
+  const [comments, setComments] = useState([])
+  const [loading, setLoading] = useState(true)
 
-  getComments = function () {
+  const getComments = function () {
     const commentsURL =
-      'https://striveschool-api.herokuapp.com/api/comments/' + this.props.bookId
+      'https://striveschool-api.herokuapp.com/api/comments/' + bookId
     fetch(commentsURL, {
       headers: {
         Authorization:
@@ -28,40 +26,38 @@ class CommentArea extends Component {
       .then((data) => {
         console.log(data)
 
-        this.setState({
-          comments: data,
-          loading: false,
-        })
+        setComments(data)
+        setLoading(false)
       })
       .catch((err) => {
         console.log('ERRORE: ', err)
-        this.setState({
-          loading: false,
-        })
+        setLoading(false)
       })
   }
 
-  componentDidUpdate(prevProps) {
-    if (prevProps.bookId !== this.props.bookId) {
-      this.getComments()
+  useEffect(() => {
+    if (bookId !== '') {
+      getComments()
+    } else {
+      setComments([])
+      setLoading(true)
     }
-  }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookId])
 
-  render() {
-    return (
-      <>
-        {this.state.loading && (
-          <div>
-            <Alert variant="warning">
-              Non è stato selezionato alcun commento
-            </Alert>
-          </div>
-        )}
-        <CommentList commentArr={this.state.comments} />
-        <AddComment bookId={this.props.bookId} />
-      </>
-    )
-  }
+  return (
+    <>
+      {loading && (
+        <div>
+          <Alert variant="warning">
+            Non è stato selezionato alcun commento
+          </Alert>
+        </div>
+      )}
+      <CommentList commentArr={comments} />
+      <AddComment bookId={bookId} />
+    </>
+  )
 }
 
 export default CommentArea

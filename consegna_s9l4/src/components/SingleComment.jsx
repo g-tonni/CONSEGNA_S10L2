@@ -1,11 +1,9 @@
-import { Component } from 'react'
 import { Button } from 'react-bootstrap'
 
-class SingleComment extends Component {
-  deleteComment = function () {
+const SingleComment = function ({ commentId, comment, rate }) {
+  const deleteComment = function () {
     const commentsURL =
-      'https://striveschool-api.herokuapp.com/api/comments/' +
-      this.props.commentId
+      'https://striveschool-api.herokuapp.com/api/comments/' + commentId
 
     fetch(commentsURL, {
       method: 'DELETE',
@@ -27,24 +25,22 @@ class SingleComment extends Component {
       })
   }
 
-  render() {
-    return (
-      <div className="d-flex align-items-center border border-1 border-terziary justify-content-between p-2 rounded-2 mb-1">
-        <div className="me-2">
-          {this.props.comment} | {this.props.rate}/5
-        </div>
-        <Button
-          className="p-1"
-          variant="danger"
-          onClick={() => {
-            this.deleteComment()
-          }}
-        >
-          ELIMINA
-        </Button>
+  return (
+    <div className="d-flex align-items-center border border-1 border-terziary justify-content-between p-2 rounded-2 mb-1">
+      <div className="me-2">
+        {comment} | {rate}/5
       </div>
-    )
-  }
+      <Button
+        className="p-1"
+        variant="danger"
+        onClick={() => {
+          deleteComment()
+        }}
+      >
+        ELIMINA
+      </Button>
+    </div>
+  )
 }
 
 export default SingleComment
