@@ -17,14 +17,17 @@ function App() {
       </Row>
 
       {/* MAIN */}
-      <Row className="flex-grow-1">
-        <Col xs={12}>
+      <Row>
+        <Col>
           <BookAlert />
         </Col>
-        <Col>
-          <BookList singleBook={books} />
-        </Col>
       </Row>
+
+      <Container fluid>
+        <Row>
+          <BookList singleBook={books} />
+        </Row>
+      </Container>
 
       {/* FOOTER */}
       <Row>
