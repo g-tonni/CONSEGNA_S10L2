@@ -50,7 +50,7 @@ const CommentArea = function ({ bookId }) {
       {loading && (
         <div>
           <Alert variant="warning">
-            Non è stato selezionato alcun commento
+            Seleziona un libro per vedere le sue recensioni
           </Alert>
         </div>
       )}
